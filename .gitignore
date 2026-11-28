@@ -1,0 +1,7 @@
+output/*
+!output/.keep
+state/used.json
+library/candidates/
+library/rejected/
+.env
+__pycache__/

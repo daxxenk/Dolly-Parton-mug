@@ -3,9 +3,9 @@
 > FILL THIS IN FIRST. Items marked `[FILL]` are not known yet. Do not invent details: copy only what the reference photos and the creator show you.
 
 ## What it is
-[FILL] Ceramic mug printed to look like a stack of hardback books. Colour: [FILL, e.g. pink]. Spine titles and designs: [FILL — copy them exactly from `refs/spines.jpg`, never invent a title]. Handle: [FILL]. Size: [FILL]. Comes in: [FILL, e.g. a printed box].
+Ceramic mug shaped like a stack of five hardback books (the top book is the cup itself). Colours, top to bottom: pastel pink cup ("Dolly" gold signature script + "HELLO, I'M DOLLY" in gold, gold butterflies, small clear rhinestones, gold spine lines), pastel yellow book ("JOLENE" in gold with gold butterfly and rose ornaments), white book ("9 to 5" in thin dark-grey numerals, gold butterfly, small gold wax-seal "T"), white book on a mint-blue cover ("COAT OF MANY COLORS" in rainbow letters, gold butterfly, blue needle and thread), coral-pink bottom book ("I Will Always Love You" in white serif, gold butterfly). Gold spine bands on every book. Handle: pastel pink, curved, dotted with small clear rhinestones, on the right. White glossy inside. Size: normal coffee mug. Comes in: a pink-and-gold window box (not used in videos unless asked).
 
-Product name used on screen: [FILL]. Call-to-action keyword: [FILL, e.g. "DOLLY"] — only if the creator has the rights to use the name (see CLAUDE.md, rule 13).
+Product name used on screen: Dolly Parton book stack mug (creator confirmed rights to use the name). Call-to-action keyword: "Dolly" — only if the creator has the rights to use the name (see CLAUDE.md, rule 13).
 
 ## Reference images (upload once, IDs go to state/media.json)
 | key | file | use |
@@ -19,10 +19,10 @@ Product name used on screen: [FILL]. Call-to-action keyword: [FILL, e.g. "DOLLY"
 Every mug shot attaches `mug_front` AND `mug_spines`. Put the files in `products/book-mug/refs/` with exactly these names.
 
 ## Motion clip (B-roll source)
-`motion/mug-motion.mp4` — 6–7 s, 9:16, one person at home who holds the mug up to the camera (reveal), sips or pours from it (use), then sets it down and smiles at the camera (call to action). Film it yourself or use a clip you have the rights to. Key in state/media.json: `motion`. Run `python3 engine/tools.py cuts motion/mug-motion.mp4` once and note the three cut times here: [FILL, e.g. 0.0 / 2.6 / 4.8].
+`motion/mug-motion.mp4` — 6–7 s, 9:16, one person at home who holds the mug up to the camera (reveal), sips or pours from it (use), then sets it down and smiles at the camera (call to action). Film it yourself or use a clip you have the rights to. Key in state/media.json: `motion`. Run `python3 engine/tools.py cuts motion/mug-motion.mp4` once and note the three cut times here: (not provided yet — first video copied the reference's own shots instead).
 
 ## Music
-`products/book-mug/music/` — only music you have the rights to use (a licensed track or your own). [FILL: song + file name]. Cue: `music_start` [FILL, see `python3 engine/tools.py drop <song>`], `music_vol` 0.75 (0.45 if the hook has speech), `orig_vol` 1.0.
+`products/book-mug/music/` — only music you have the rights to use (a licensed track or your own). Creator chose: no music for now (natural sounds only). Cue: `music_start` (none yet, see `python3 engine/tools.py drop <song>`), `music_vol` 0.75 (0.45 if the hook has speech), `orig_vol` 1.0.
 
 ## B-roll (always a new person + a new room) — Kling 4.0 video-edit
 Call `generate_video_batch` (or `generate_video`) with:

@@ -1,7 +1,17 @@
 {
   "mug_front": "aba79c71-00c6-480e-aca3-967dd8d8fdf0",
   "mug_spines": "52753e60-9a7e-4de9-99b4-ce754f3e772d",
-  "characters": {"character-01-crop.jpg": "d6e37b78-334c-4a28-a9c6-7c345ea4214f"},
-  "rooms": {"room-01.jpg": "42454e00-8085-4d86-82da-f210116fb7cd"},
-  "mug-match-burn": {"hook_ref": "235d481a-a876-4901-9aec-d364cc7d864c", "end_ref": "99ac5d30-ae13-4b3e-b246-16aedd8b5ae6", "ref_frame_6s": "c8af86f5-d410-43e0-ab69-710365e5741f"}
+  "characters": {
+    "character-01-crop.jpg": "d6e37b78-334c-4a28-a9c6-7c345ea4214f",
+    "character-02-crop.jpg": "ee70cee9-8f46-4ca7-9339-dd23007109eb"
+  },
+  "rooms": {
+    "room-01.jpg": "42454e00-8085-4d86-82da-f210116fb7cd"
+  },
+  "mug-match-burn": {
+    "hook_ref": "235d481a-a876-4901-9aec-d364cc7d864c",
+    "end_ref": "99ac5d30-ae13-4b3e-b246-16aedd8b5ae6",
+    "ref_frame_6s": "c8af86f5-d410-43e0-ab69-710365e5741f",
+    "hook_ref_6s": "5a3a2860-8fd4-4203-b5a2-82c7d2ac0e13"
+  }
 }

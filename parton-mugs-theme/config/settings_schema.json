@@ -54,8 +54,8 @@
         "type": "text",
         "id": "preorder_ship_text",
         "label": "Estimated ship date",
-        "default": "Ships Spring 2027",
-        "info": "Shown on the product page and cart, and saved on every order (e.g. “Ships March 15, 2027”)."
+        "default": "Ships in 3–6 weeks",
+        "info": "Shown on the product page and cart, and saved on every order (e.g. “Ships in 3–6 weeks”)."
       },
       {
         "type": "textarea",

@@ -33,7 +33,7 @@
           "settings": {
             "show_quantity": true,
             "show_dynamic_checkout": true,
-            "note": "Ships gift-wrapped as soon as your mug is ready"
+            "note": "Ships gift-wrapped in 3–6 weeks"
           }
         },
         "features": {
@@ -59,7 +59,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>This is a pre-order: your mug ships on the estimated date shown above, packed snug and gift-wrapped. If anything arrives broken, send us a photo and we'll make it right.</p>"
+            "content": "<p>This is a pre-order: your mug ships within 3–6 weeks of ordering, packed snug and gift-wrapped. If anything arrives broken, send us a photo and we'll make it right.</p>"
           }
         },
         "preorder": {
@@ -230,14 +230,14 @@
           "type": "question",
           "settings": {
             "question": "How does pre-ordering work?",
-            "answer": "<p>You reserve your mug today and pay at checkout. As soon as the first batch is ready, we pack it up and ship it to you, with tracking sent by email.</p>"
+            "answer": "<p>You reserve your mug today and pay at checkout. Within 3–6 weeks we pack it up and ship it to you, with tracking sent by email.</p>"
           }
         },
         "p2": {
           "type": "question",
           "settings": {
             "question": "When will my mug ship?",
-            "answer": "<p>The estimated ship date is shown right on the product page and in your cart. We'll email you if anything changes.</p>"
+            "answer": "<p>Pre-orders ship within 3–6 weeks of the day you order. We'll email your tracking number the moment it's on its way.</p>"
           }
         }
       },

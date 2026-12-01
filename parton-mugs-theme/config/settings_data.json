@@ -1,5 +1,69 @@
 {
-  "current": "Default",
+  "current": {
+    "logo_width": 170,
+    "color_background": "#F7EFE1",
+    "color_paper": "#FFFAF1",
+    "color_text": "#4F3A2F",
+    "color_heading": "#5B3B2E",
+    "color_accent": "#8E5646",
+    "color_gold": "#BF9449",
+    "color_rose": "#E6BFB6",
+    "color_sage": "#A9B39A",
+    "color_button": "#8E5646",
+    "color_button_text": "#FFF8EC",
+    "page_width": 1200,
+    "gingham_background": true,
+    "preorder_enabled": true,
+    "preorder_button": "Pre-order now",
+    "preorder_ship_text": "Ships in 3–6 weeks",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "announcement-bar-0": {
+            "type": "announcement",
+            "settings": {
+              "text": "Pre-orders are open · Reserve your first-edition mug",
+              "link": ""
+            }
+          },
+          "announcement-bar-1": {
+            "type": "announcement",
+            "settings": {
+              "text": "Free shipping on 2+ mugs · Wrapped with love",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "announcement-bar-0",
+          "announcement-bar-1"
+        ],
+        "settings": {
+          "show": true
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu",
+          "sticky": true,
+          "show_contact_link": true
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "script_text": "Pour a little sunshine",
+          "blurb": "<p>Cozy, collectible mugs for the kind of mornings that start with a song and a second cup.</p>",
+          "menu": "footer",
+          "newsletter_text": "New mugs, restocks and the occasional sweet-as-tea discount.",
+          "show_payment_icons": true
+        }
+      }
+    },
+    "content_for_index": []
+  },
   "presets": {
     "Default": {
       "logo_width": 170,

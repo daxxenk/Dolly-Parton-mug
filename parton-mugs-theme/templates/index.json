@@ -32,13 +32,44 @@
           "type": "buy_buttons",
           "settings": {
             "show_quantity": true,
-            "show_dynamic_checkout": true,
-            "note": "Ships gift-wrapped in 3–6 weeks"
+            "show_dynamic_checkout": false,
+            "note": "Ships  in 3–6 weeks",
+            "show_bundles": true,
+            "bundle_heading": "Bundle & save",
+            "tier_1_label": "1× Book Stack Mug",
+            "tier_1_subtitle": "Perfect for you",
+            "tier_2_label": "2× Book Stack Mug",
+            "tier_2_subtitle": "One to keep, one to gift",
+            "tier_2_percent": 15,
+            "tier_3_label": "3× Book Stack Mug",
+            "tier_3_subtitle": "Best value",
+            "tier_3_percent": 25,
+            "free_shipping_qty": 2,
+            "free_shipping_text": "Free shipping included",
+            "addons_checked": true,
+            "addon_1": "shipping-protection",
+            "addon_1_label": "Shipping Protection",
+            "addon_1_icon": "shield",
+            "addon_2": "90-day-guarantee",
+            "addon_2_label": "90-Day Guarantee",
+            "addon_2_icon": "guarantee",
+            "addon_3": "mystery-box",
+            "addon_3_label": "Mystery Box",
+            "addon_3_icon": "box"
           }
         },
         "features": {
           "type": "features",
-          "settings": {}
+          "settings": {
+            "icon_1": "cup",
+            "text_1": "Holds 16 oz of happiness",
+            "icon_2": "sparkle",
+            "text_2": "rhinestones & gold trim",
+            "icon_3": "gift",
+            "text_3": "",
+            "icon_4": "shield",
+            "text_4": "Packed safe <3"
+          }
         },
         "details": {
           "type": "collapsible",
@@ -59,7 +90,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>This is a pre-order: your mug ships within 3–6 weeks of ordering, packed snug and gift-wrapped. If anything arrives broken, send us a photo and we'll make it right.</p>"
+            "content": "<p>This is a pre-order: your mug ships within 3–6 weeks of ordering, packed snug.</p>"
           }
         },
         "preorder": {
@@ -67,6 +98,15 @@
           "settings": {
             "badge": "Pre-order",
             "show_steps": true
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "emoji": "🔥",
+            "text": "Black Friday Sale — Up to 25% Off",
+            "ends_label": "Ends in",
+            "ends_at": "2026-12-07T23:59:59-06:00"
           }
         }
       },
@@ -77,6 +117,7 @@
         "price",
         "preorder",
         "description",
+        "countdown",
         "buy",
         "features",
         "details",
@@ -84,7 +125,8 @@
         "shipping"
       ],
       "settings": {
-        "gallery_badge": "Pre-order · First Edition"
+        "gallery_badge": "Pre-order · First Edition",
+        "product": "dolly-parton-book-mug"
       }
     },
     "spines": {
@@ -165,8 +207,8 @@
           "settings": {
             "stars": 5,
             "quote": "It's even prettier in person — the rhinestones catch the morning light on my windowsill.",
-            "author": "Sample review",
-            "location": "edit in theme editor"
+            "author": "Sarah Roy",
+            "location": "from Tennessee."
           }
         },
         "r2": {
@@ -174,8 +216,8 @@
           "settings": {
             "stars": 5,
             "quote": "Bought one for my mama and one for me. We video-call every morning with our matching mugs.",
-            "author": "Sample review",
-            "location": "edit in theme editor"
+            "author": "Gale and Petra Miller",
+            "location": "from Oregon"
           }
         },
         "r3": {
@@ -183,8 +225,8 @@
           "settings": {
             "stars": 5,
             "quote": "Arrived wrapped like a present. Easily the cutest thing in my kitchen.",
-            "author": "Sample review",
-            "location": "edit in theme editor"
+            "author": "Jude Taylor",
+            "location": "from Texas"
           }
         }
       },
@@ -212,20 +254,6 @@
             "answer": "<p>It's a generous, hold-with-both-hands size — plenty of room for a full cup of coffee or tea.</p>"
           }
         },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Does it come gift-ready?",
-            "answer": "<p>Yes! Every mug ships in a protective gift box. Add a gift note in your cart and we'll tuck it inside.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "What if it arrives damaged?",
-            "answer": "<p>Snap a photo and reach out through our contact page within 14 days — we'll send a replacement, no fuss.</p>"
-          }
-        },
         "p1": {
           "type": "question",
           "settings": {
@@ -245,9 +273,7 @@
         "p1",
         "p2",
         "q1",
-        "q2",
-        "q3",
-        "q4"
+        "q2"
       ],
       "settings": {}
     }

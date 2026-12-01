@@ -85,6 +85,23 @@
       });
     });
 
+    /* bundle selector: 1 / 2 / 3 mugs, add-ons live inside the selected card */
+    var bundleQty = form.querySelector('[data-bundle-qty]');
+    var addonsEl = form.querySelector('[data-addons]');
+    var bundles = form.querySelectorAll('[data-bundle]');
+    function selectBundle(card) {
+      bundles.forEach(function (b) { b.classList.toggle('is-selected', b === card); });
+      if (bundleQty) bundleQty.value = card.getAttribute('data-qty');
+      var slot = card.querySelector('[data-addons-slot]');
+      if (addonsEl && slot && addonsEl.parentNode !== slot) slot.appendChild(addonsEl);
+    }
+    bundles.forEach(function (card) {
+      var radio = card.querySelector('[data-bundle-input]');
+      if (radio) radio.addEventListener('change', function () { if (radio.checked) selectBundle(card); });
+    });
+    var initial = form.querySelector('[data-bundle] [data-bundle-input]:checked');
+    if (initial) selectBundle(initial.closest('[data-bundle]'));
+
     /* variant selection */
     function selectedOptions() {
       return Array.prototype.map.call(form.querySelectorAll('.option-group'), function (group) {
@@ -155,11 +172,30 @@
       addText.textContent = 'Reserving…';
       if (!addBtn.hasAttribute('data-available-text') || /add to cart/i.test(original)) addText.textContent = 'Adding…';
 
-      fetch(theme.routes.cartAdd + '.js', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-        body: new FormData(form)
-      })
+      var request;
+      var addonInputs = form.querySelectorAll('[data-addon-input]:checked');
+      if (bundleQty) {
+        var fd = new FormData(form);
+        var properties = {};
+        fd.forEach(function (value, key) {
+          var m = key.match(/^properties\[(.+)\]$/);
+          if (m) properties[m[1]] = value;
+        });
+        var items = [{ id: Number(idInput.value), quantity: Number(bundleQty.value) || 1, properties: properties }];
+        addonInputs.forEach(function (a) { items.push({ id: Number(a.value), quantity: 1 }); });
+        request = {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: JSON.stringify({ items: items })
+        };
+      } else {
+        request = {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: new FormData(form)
+        };
+      }
+      fetch(theme.routes.cartAdd + '.js', request)
         .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.data.description || res.data.message || 'Something went wrong.');
@@ -195,13 +231,35 @@
     var toast = document.getElementById('CartToast');
     if (!toast) return;
     var text = document.getElementById('CartToastText');
-    if (text) text.textContent = item.quantity + ' × ' + item.product_title + (item.variant_title ? ' — ' + item.variant_title : '');
+    var lines = item && item.items ? item.items : [item];
+    if (text) text.textContent = lines.map(function (l) {
+      return l.quantity + ' × ' + l.product_title + (l.variant_title && l.variant_title !== 'Default Title' ? ' — ' + l.variant_title : '');
+    }).join(', ');
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.hidden = true; }, 6000);
   }
 
+  /* ---------- Sale countdown ---------- */
+  function initCountdowns() {
+    document.querySelectorAll('[data-countdown]').forEach(function (el) {
+      var end = Date.parse(el.getAttribute('data-countdown'));
+      var out = el.querySelector('[data-countdown-time]');
+      if (isNaN(end) || !out) { el.hidden = true; return; }
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { el.hidden = true; clearInterval(timer); return; }
+        var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
+        out.textContent = (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+      }
+      var timer = setInterval(tick, 1000);
+      tick();
+    });
+  }
+
   function init() {
+    initCountdowns();
     initAnnouncements();
     initMenu();
     document.querySelectorAll('[data-section] .product, .product-section').forEach(function (el) {

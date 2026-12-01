@@ -6,6 +6,15 @@
     </div>
 
     {%- if cart.item_count > 0 -%}
+      {%- if settings.preorder_enabled -%}
+        <div class="preorder-card preorder-card--cart">
+          <div class="preorder-card__top">
+            <span class="preorder-card__badge">{% render 'icon', icon: 'clock' %} Pre-order</span>
+            {%- if settings.preorder_ship_text != blank -%}<strong class="preorder-card__date">{{ settings.preorder_ship_text | escape }}</strong>{%- endif -%}
+          </div>
+          {%- if settings.preorder_message != blank -%}<p class="preorder-card__text">{{ settings.preorder_message | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
       <form action="{{ routes.cart_url }}" method="post" class="card card--stitched cart__form" id="CartForm">
         <ul class="cart__items" role="list">
           {%- for item in cart.items -%}
@@ -46,7 +55,7 @@
             <p class="cart__small">Taxes and shipping calculated at checkout.</p>
             <div class="cart__buttons">
               <button type="submit" name="update" class="btn btn--outline">Update</button>
-              <button type="submit" name="checkout" class="btn">Check out</button>
+              <button type="submit" name="checkout" class="btn">{% if settings.preorder_enabled %}Complete pre-order{% else %}Check out{% endif %}</button>
             </div>
             {%- if additional_checkout_buttons -%}
               <div class="cart__dynamic">{{ content_for_additional_checkout_buttons }}</div>

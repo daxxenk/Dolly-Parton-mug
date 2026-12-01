@@ -33,7 +33,7 @@
           "settings": {
             "show_quantity": true,
             "show_dynamic_checkout": true,
-            "note": "Ships gift-wrapped in 1–3 business days"
+            "note": "Ships gift-wrapped as soon as your mug is ready"
           }
         },
         "features": {
@@ -59,7 +59,14 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>Every mug is packed snug and ships in 1–3 business days. If anything arrives broken, send us a photo and we'll make it right.</p>"
+            "content": "<p>This is a pre-order: your mug ships on the estimated date shown above, packed snug and gift-wrapped. If anything arrives broken, send us a photo and we'll make it right.</p>"
+          }
+        },
+        "preorder": {
+          "type": "preorder",
+          "settings": {
+            "badge": "Pre-order",
+            "show_steps": true
           }
         }
       },
@@ -68,6 +75,7 @@
         "title",
         "rating",
         "price",
+        "preorder",
         "description",
         "buy",
         "features",
@@ -76,7 +84,7 @@
         "shipping"
       ],
       "settings": {
-        "gallery_badge": "Collector's Edition"
+        "gallery_badge": "Pre-order · First Edition"
       }
     },
     "spines": {
@@ -145,7 +153,7 @@
     "cozy": {
       "type": "cozy-banner",
       "settings": {
-        "button_label": "Bring one home",
+        "button_label": "Reserve yours",
         "button_link": ""
       }
     },
@@ -217,9 +225,25 @@
             "question": "What if it arrives damaged?",
             "answer": "<p>Snap a photo and reach out through our contact page within 14 days — we'll send a replacement, no fuss.</p>"
           }
+        },
+        "p1": {
+          "type": "question",
+          "settings": {
+            "question": "How does pre-ordering work?",
+            "answer": "<p>You reserve your mug today and pay at checkout. As soon as the first batch is ready, we pack it up and ship it to you, with tracking sent by email.</p>"
+          }
+        },
+        "p2": {
+          "type": "question",
+          "settings": {
+            "question": "When will my mug ship?",
+            "answer": "<p>The estimated ship date is shown right on the product page and in your cart. We'll email you if anything changes.</p>"
+          }
         }
       },
       "block_order": [
+        "p1",
+        "p2",
         "q1",
         "q2",
         "q3",

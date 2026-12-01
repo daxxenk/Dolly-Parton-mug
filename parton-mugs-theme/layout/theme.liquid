@@ -69,7 +69,7 @@
       <div class="cart-toast__inner">
         {% render 'icon-butterfly', class: 'cart-toast__icon' %}
         <div class="cart-toast__body">
-          <p class="cart-toast__title">Added to your cart!</p>
+          <p class="cart-toast__title">{% if settings.preorder_enabled %}Reserved! It’s in your cart.{% else %}Added to your cart!{% endif %}</p>
           <p class="cart-toast__text" id="CartToastText"></p>
         </div>
         <button type="button" class="cart-toast__close" aria-label="Close" data-toast-close>&times;</button>

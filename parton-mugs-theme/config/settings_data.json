@@ -14,7 +14,10 @@
       "color_button": "#8E5646",
       "color_button_text": "#FFF8EC",
       "page_width": 1200,
-      "gingham_background": true
+      "gingham_background": true,
+      "preorder_enabled": true,
+      "preorder_button": "Pre-order now",
+      "preorder_ship_text": "Ships Spring 2027"
     }
   }
 }

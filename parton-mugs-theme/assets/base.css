@@ -280,6 +280,30 @@ input:focus-visible + .pill { outline: 2px dashed var(--c-accent); outline-offse
   .qty { align-self: flex-start; }
 }
 
+/* ---------- Pre-order ---------- */
+.preorder-card {
+  position: relative;
+  background: color-mix(in srgb, var(--c-rose) 28%, var(--c-paper));
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+.preorder-card::before { content: ""; position: absolute; inset: 5px; border-radius: 9px; border: 1.5px dashed var(--stitch); pointer-events: none; }
+.preorder-card--cart { margin-bottom: 22px; }
+.preorder-card__top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.preorder-card__badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--c-accent); color: var(--c-button-text);
+  font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+  padding: 5px 12px 5px 9px; border-radius: 999px;
+}
+.preorder-card__badge .icon { width: 15px; height: 15px; }
+.preorder-card__date { font-family: var(--f-heading); color: var(--c-heading); font-size: 1.12rem; }
+.preorder-card__text { margin: 10px 0 0; font-size: .95rem; line-height: 1.55; }
+.preorder-steps { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1.5px dashed var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: .86rem; line-height: 1.35; }
+.preorder-steps li { display: flex; align-items: center; gap: 8px; }
+.preorder-steps span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c-paper); color: var(--c-accent); font-family: var(--f-heading); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--c-gold); }
+@media (max-width: 480px) { .preorder-steps { grid-template-columns: 1fr; } }
+
 /* ---------- Book spines story ---------- */
 .spines-section { background: color-mix(in srgb, var(--c-paper) 70%, transparent); border-top: 1.5px dashed var(--line); border-bottom: 1.5px dashed var(--line); }
 .spines { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }

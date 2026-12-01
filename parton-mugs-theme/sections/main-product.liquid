@@ -8,6 +8,10 @@
   endif
   assign current_variant = p.selected_or_first_available_variant
   assign first_media = current_variant.featured_media | default: p.featured_media
+  assign add_label = 'Add to cart'
+  if settings.preorder_enabled
+    assign add_label = settings.preorder_button | default: 'Pre-order now'
+  endif
 -%}
 
 <section class="product-section section" id="Product-{{ section.id }}" data-section="{{ section.id }}">
@@ -85,6 +89,24 @@
               {%- endif -%}
             </div>
 
+          {%- when 'preorder' -%}
+            {%- if settings.preorder_enabled -%}
+              <div class="preorder-card" {{ block.shopify_attributes }}>
+                <div class="preorder-card__top">
+                  <span class="preorder-card__badge">{% render 'icon', icon: 'clock' %} {{ block.settings.badge | escape }}</span>
+                  {%- if settings.preorder_ship_text != blank -%}<strong class="preorder-card__date">{{ settings.preorder_ship_text | escape }}</strong>{%- endif -%}
+                </div>
+                {%- if settings.preorder_message != blank -%}<p class="preorder-card__text">{{ settings.preorder_message | escape }}</p>{%- endif -%}
+                {%- if block.settings.show_steps -%}
+                  <ol class="preorder-steps" role="list">
+                    <li><span>1</span>{{ block.settings.step_1 | escape }}</li>
+                    <li><span>2</span>{{ block.settings.step_2 | escape }}</li>
+                    <li><span>3</span>{{ block.settings.step_3 | escape }}</li>
+                  </ol>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
           {%- when 'description' -%}
             <div class="product__description rte" {{ block.shopify_attributes }}>
               {%- if p.description != blank -%}
@@ -100,6 +122,9 @@
                 {%- assign form_id = 'ProductForm-' | append: section.id -%}
                 {%- form 'product', p, id: form_id, class: 'product-form', novalidate: 'novalidate' -%}
                   <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+                  {%- if settings.preorder_enabled -%}
+                    <input type="hidden" name="properties[Pre-order]" value="{{ settings.preorder_ship_text | default: 'Yes' | escape }}">
+                  {%- endif -%}
 
                   {%- unless p.has_only_default_variant -%}
                     {%- for option in p.options_with_values -%}
@@ -125,8 +150,8 @@
                         <button type="button" class="qty__btn" data-qty-plus aria-label="Increase quantity">+</button>
                       </div>
                     {%- endif -%}
-                    <button type="submit" name="add" class="btn btn--large product-form__submit" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
-                      <span data-add-text>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+                    <button type="submit" name="add" class="btn btn--large product-form__submit" data-add-button data-available-text="{{ add_label | escape }}" {% unless current_variant.available %}disabled{% endunless %}>
+                      <span data-add-text>{% if current_variant.available %}{{ add_label | escape }}{% else %}Sold out{% endif %}</span>
                     </button>
                   </div>
 
@@ -213,7 +238,7 @@
   "tag": "div",
   "settings": [
     { "type": "product", "id": "product", "label": "Product to feature", "info": "Used on the home page. On product pages the current product is shown automatically." },
-    { "type": "text", "id": "gallery_badge", "label": "Gallery ribbon text", "default": "Collector's Edition" }
+    { "type": "text", "id": "gallery_badge", "label": "Gallery ribbon text", "default": "Pre-order · First Edition" }
   ],
   "blocks": [
     { "type": "@app" },
@@ -225,10 +250,18 @@
     ] },
     { "type": "price", "name": "Price", "limit": 1, "settings": [] },
     { "type": "description", "name": "Description", "limit": 1, "settings": [] },
+    { "type": "preorder", "name": "Pre-order notice", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Ship date and message are set in Theme settings → Pre-order. This block only shows while pre-order mode is on." },
+      { "type": "text", "id": "badge", "label": "Badge", "default": "Pre-order" },
+      { "type": "checkbox", "id": "show_steps", "label": "Show how-it-works steps", "default": true },
+      { "type": "text", "id": "step_1", "label": "Step 1", "default": "Reserve yours today" },
+      { "type": "text", "id": "step_2", "label": "Step 2", "default": "We hand-finish your mug" },
+      { "type": "text", "id": "step_3", "label": "Step 3", "default": "It ships gift-wrapped to you" }
+    ] },
     { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
       { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
       { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons (Shop Pay, Apple Pay…)", "default": true },
-      { "type": "text", "id": "note", "label": "Small note under buttons", "default": "Ships gift-wrapped in 1–3 business days" }
+      { "type": "text", "id": "note", "label": "Small note under buttons", "default": "Ships gift-wrapped as soon as your mug is ready" }
     ] },
     { "type": "features", "name": "Feature icons", "limit": 2, "settings": [
       { "type": "select", "id": "icon_1", "label": "Icon 1", "default": "cup", "options": [ { "value": "cup", "label": "Mug" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" } ] },

@@ -121,7 +121,7 @@
       }
       idInput.value = variant.id;
       addBtn.disabled = !variant.available;
-      addText.textContent = variant.available ? 'Add to cart' : 'Sold out';
+      addText.textContent = variant.available ? (addBtn.getAttribute('data-available-text') || 'Add to cart') : 'Sold out';
 
       var price = section.querySelector('[data-price]');
       var compare = section.querySelector('[data-compare-price]');
@@ -152,7 +152,8 @@
       if (errorEl) errorEl.hidden = true;
       addBtn.classList.add('is-loading');
       var original = addText.textContent;
-      addText.textContent = 'Adding…';
+      addText.textContent = 'Reserving…';
+      if (!addBtn.hasAttribute('data-available-text') || /add to cart/i.test(original)) addText.textContent = 'Adding…';
 
       fetch(theme.routes.cartAdd + '.js', {
         method: 'POST',

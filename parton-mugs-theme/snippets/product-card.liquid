@@ -1,0 +1,9 @@
+<a href="{{ product.url }}" class="card product-card">
+  <div class="product-card__media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 750px) 33vw, 50vw', alt: product.title }}
+    {%- endif -%}
+  </div>
+  <p class="product-card__title">{{ product.title | escape }}</p>
+  {% render 'price', product: product %}
+</a>

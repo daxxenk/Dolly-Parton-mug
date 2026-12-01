@@ -1,0 +1,253 @@
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  if p == blank
+    assign p = collections.all.products.first
+  endif
+  assign current_variant = p.selected_or_first_available_variant
+  assign first_media = current_variant.featured_media | default: p.featured_media
+-%}
+
+<section class="product-section section" id="Product-{{ section.id }}" data-section="{{ section.id }}">
+  <div class="page-width product">
+    {%- comment -%} ---------- Gallery ---------- {%- endcomment -%}
+    <div class="product__gallery" data-gallery>
+      <div class="product__frame">
+        <span class="product__tag">{% render 'icon-butterfly' %} {{ section.settings.gallery_badge | escape }}</span>
+        <div class="product__main-media">
+          {%- if p != blank and p.media.size > 0 -%}
+            {%- for media in p.media -%}
+              <div class="product__slide{% if media.id == first_media.id %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {{ media | image_url: width: 1400 | image_tag: loading: 'eager', widths: '400, 600, 800, 1000, 1400', sizes: '(min-width: 990px) 560px, 92vw', alt: media.alt | default: p.title }}
+                  {%- when 'video', 'external_video' -%}
+                    {{ media | media_tag: image_size: '1400x', autoplay: false, loop: true, controls: true, preload: 'metadata' }}
+                  {%- else -%}
+                    {{ media | media_tag }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="product__slide is-active">
+              <img src="{{ 'book-stack-mug.webp' | asset_url }}" alt="Book stack mug" width="1116" height="2000">
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if p.media.size > 1 -%}
+        <ul class="product__thumbs" role="list">
+          {%- for media in p.media -%}
+            <li>
+              <button type="button" class="product__thumb{% if media.id == first_media.id %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="Show image {{ forloop.index }}">
+                {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ---------- Info ---------- {%- endcomment -%}
+    <div class="product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'eyebrow' -%}
+            <p class="product__eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+
+          {%- when 'title' -%}
+            <h1 class="product__title" {{ block.shopify_attributes }}>{{ p.title | default: 'Hello, I’m Dolly Book Stack Mug' | escape }}</h1>
+
+          {%- when 'rating' -%}
+            <div class="product__rating" {{ block.shopify_attributes }}>
+              {% render 'stars', rating: block.settings.stars %}
+              <span>{{ block.settings.text | escape }}</span>
+            </div>
+
+          {%- when 'price' -%}
+            <div class="product__price" {{ block.shopify_attributes }}>
+              {%- if p != blank -%}
+                {% render 'price', product: p, variant: current_variant %}
+              {%- else -%}
+                <div class="price"><span class="price__current">$34.00</span></div>
+              {%- endif -%}
+              {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+                <p class="product__tax">
+                  {%- if cart.taxes_included -%}Taxes included. {% endif -%}
+                  {%- if shop.shipping_policy.body != blank -%}<a href="{{ shop.shipping_policy.url }}">Shipping</a> calculated at checkout.{%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'description' -%}
+            <div class="product__description rte" {{ block.shopify_attributes }}>
+              {%- if p.description != blank -%}
+                {{ p.description }}
+              {%- else -%}
+                <p>Five little books, one big heart. Our hand-painted ceramic mug is stacked like a well-loved shelf of storybooks, trimmed in real gold accents and sparkling rhinestones — made for slow mornings, sweet tea and singing along.</p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'buy_buttons' -%}
+            <div class="product__buy" {{ block.shopify_attributes }}>
+              {%- if p != blank -%}
+                {%- assign form_id = 'ProductForm-' | append: section.id -%}
+                {%- form 'product', p, id: form_id, class: 'product-form', novalidate: 'novalidate' -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+                  {%- unless p.has_only_default_variant -%}
+                    {%- for option in p.options_with_values -%}
+                      <fieldset class="option-group" data-option-index="{{ forloop.index0 }}">
+                        <legend class="option-group__label">{{ option.name | escape }}: <span data-option-value>{{ option.selected_value | escape }}</span></legend>
+                        <div class="option-group__values">
+                          {%- for value in option.values -%}
+                            {%- assign input_id = section.id | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0 -%}
+                            <input type="radio" class="visually-hidden" id="{{ input_id }}" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-input>
+                            <label for="{{ input_id }}" class="pill">{{ value | escape }}</label>
+                          {%- endfor -%}
+                        </div>
+                      </fieldset>
+                    {%- endfor -%}
+                  {%- endunless -%}
+
+                  <div class="product-form__row">
+                    {%- if block.settings.show_quantity -%}
+                      <div class="qty" data-qty>
+                        <button type="button" class="qty__btn" data-qty-minus aria-label="Decrease quantity">&minus;</button>
+                        <label for="Quantity-{{ section.id }}" class="visually-hidden">Quantity</label>
+                        <input id="Quantity-{{ section.id }}" class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                        <button type="button" class="qty__btn" data-qty-plus aria-label="Increase quantity">+</button>
+                      </div>
+                    {%- endif -%}
+                    <button type="submit" name="add" class="btn btn--large product-form__submit" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+                      <span data-add-text>{% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+                    </button>
+                  </div>
+
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    <div class="product-form__dynamic">{{ form | payment_button }}</div>
+                  {%- endif -%}
+                  <p class="form-note form-note--error" data-form-error hidden></p>
+                {%- endform -%}
+                <script type="application/json" data-product-json>{{ p.variants | json }}</script>
+              {%- else -%}
+                <div class="product-form__row">
+                  <button type="button" class="btn btn--large product-form__submit" disabled>Add your product in Shopify admin</button>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.note != blank -%}
+                <p class="product__note">{% render 'icon', icon: 'heart' %} {{ block.settings.note | escape }}</p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'features' -%}
+            <ul class="feature-list" {{ block.shopify_attributes }}>
+              {%- for i in (1..4) -%}
+                {%- assign icon_key = 'icon_' | append: i -%}
+                {%- assign text_key = 'text_' | append: i -%}
+                {%- if block.settings[text_key] != blank -%}
+                  <li class="feature-list__item">
+                    <span class="feature-list__icon">{% render 'icon', icon: block.settings[icon_key] %}</span>
+                    <span>{{ block.settings[text_key] | escape }}</span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'collapsible' -%}
+            <details class="accordion" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary class="accordion__summary">
+                <span>{{ block.settings.heading | escape }}</span>
+                {% render 'icon', icon: 'chevron', class: 'accordion__chevron' %}
+              </summary>
+              <div class="accordion__content rte">
+                {{ block.settings.content }}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+
+          {%- when 'text' -%}
+            <div class="product__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if p != blank -%}
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org/",
+    "@type": "Product",
+    "name": {{ p.title | json }},
+    "url": {{ request.origin | append: p.url | json }},
+    {%- if p.featured_image -%}"image": [{{ p.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "description": {{ p.description | strip_html | json }},
+    "brand": { "@type": "Brand", "name": {{ p.vendor | json }} },
+    "offers": [
+      {%- for variant in p.variants -%}
+        {
+          "@type": "Offer",
+          {%- if variant.sku != blank -%}"sku": {{ variant.sku | json }},{%- endif -%}
+          "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price": {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "url": {{ request.origin | append: variant.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product to feature", "info": "Used on the home page. On product pages the current product is shown automatically." },
+    { "type": "text", "id": "gallery_badge", "label": "Gallery ribbon text", "default": "Collector's Edition" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "eyebrow", "name": "Small heading", "limit": 1, "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "The Book Stack Mug" } ] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
+      { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "text", "id": "text", "label": "Text", "default": "Loved by fans across all 50 states" }
+    ] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [] },
+    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons (Shop Pay, Apple Pay…)", "default": true },
+      { "type": "text", "id": "note", "label": "Small note under buttons", "default": "Ships gift-wrapped in 1–3 business days" }
+    ] },
+    { "type": "features", "name": "Feature icons", "limit": 2, "settings": [
+      { "type": "select", "id": "icon_1", "label": "Icon 1", "default": "cup", "options": [ { "value": "cup", "label": "Mug" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" } ] },
+      { "type": "text", "id": "text_1", "label": "Text 1", "default": "Holds 16 oz of happiness" },
+      { "type": "select", "id": "icon_2", "label": "Icon 2", "default": "sparkle", "options": [ { "value": "cup", "label": "Mug" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" } ] },
+      { "type": "text", "id": "text_2", "label": "Text 2", "default": "Real rhinestones & gold trim" },
+      { "type": "select", "id": "icon_3", "label": "Icon 3", "default": "gift", "options": [ { "value": "cup", "label": "Mug" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" } ] },
+      { "type": "text", "id": "text_3", "label": "Text 3", "default": "Arrives in a gift-ready box" },
+      { "type": "select", "id": "icon_4", "label": "Icon 4", "default": "shield", "options": [ { "value": "cup", "label": "Mug" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" } ] },
+      { "type": "text", "id": "text_4", "label": "Text 4", "default": "Packed safe — breakage replaced free" }
+    ] },
+    { "type": "collapsible", "name": "Collapsible tab", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+      { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Hand-painted ceramic with gold-tone detailing and rhinestone accents.</p>" },
+      { "type": "page", "id": "page", "label": "Content from a page (optional)" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add a little note here.</p>" } ] }
+  ],
+  "presets": [ { "name": "Product" } ]
+}
+{% endschema %}

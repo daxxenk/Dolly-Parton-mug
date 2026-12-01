@@ -1,0 +1,111 @@
+<section class="section contact" id="Contact-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-head section-head--page">
+      {%- if section.settings.script != blank -%}<p class="script-accent">{{ section.settings.script | escape }}</p>{%- endif -%}
+      <h1 class="page-title">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if section.settings.intro != blank -%}<div class="rte contact__intro">{{ section.settings.intro }}</div>{%- endif -%}
+      {%- if page.content != blank -%}<div class="rte contact__intro">{{ page.content }}</div>{%- endif -%}
+    </div>
+
+    <div class="contact__grid">
+      <div class="card card--stitched contact__form-card">
+        {%- form 'contact', id: 'ContactForm', class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="contact__success" tabindex="-1" autofocus>
+              {% render 'icon-butterfly', class: 'contact__success-icon' %}
+              <h2>Thank you kindly!</h2>
+              <p>{{ section.settings.success_message | escape }}</p>
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="form-note form-note--error" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <div class="field-row">
+              <div class="field">
+                <label for="ContactName">Your name</label>
+                <input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}" placeholder="Jolene Smith">
+              </div>
+              <div class="field">
+                <label for="ContactEmail">Email <span aria-hidden="true">*</span></label>
+                <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required aria-required="true" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ContactPhone">Phone (optional)</label>
+                <input id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}" pattern="[0-9\-\+\s\(\)]*">
+              </div>
+              <div class="field">
+                <label for="ContactOrder">Order number (optional)</label>
+                <input id="ContactOrder" type="text" name="contact[order number]" placeholder="#1001">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ContactTopic">What can we help with?</label>
+              <div class="select-wrap">
+                <select id="ContactTopic" name="contact[topic]">
+                  <option>A question about the mug</option>
+                  <option>My order</option>
+                  <option>Wholesale &amp; gifting</option>
+                  <option>Just saying hello</option>
+                </select>
+                {% render 'icon', icon: 'chevron' %}
+              </div>
+            </div>
+            <div class="field">
+              <label for="ContactBody">Message <span aria-hidden="true">*</span></label>
+              <textarea id="ContactBody" name="contact[body]" rows="6" required aria-required="true" placeholder="Pull up a chair and tell us everything…">{{ form.body }}</textarea>
+            </div>
+            <button type="submit" class="btn btn--large btn--block">Send with love</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <aside class="contact__aside">
+        <div class="card contact__info">
+          {% render 'icon-butterfly', class: 'contact__butterfly' %}
+          <h2 class="contact__info-title">{{ section.settings.aside_heading | escape }}</h2>
+          <ul class="contact__list" role="list">
+            {%- if section.settings.email != blank -%}
+              <li>{% render 'icon', icon: 'mail' %}<div><strong>Email</strong><a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a></div></li>
+            {%- endif -%}
+            {%- if section.settings.phone != blank -%}
+              <li>{% render 'icon', icon: 'phone' %}<div><strong>Phone</strong><span>{{ section.settings.phone | escape }}</span></div></li>
+            {%- endif -%}
+            {%- if section.settings.hours != blank -%}
+              <li>{% render 'icon', icon: 'clock' %}<div><strong>Hours</strong><span>{{ section.settings.hours | escape }}</span></div></li>
+            {%- endif -%}
+            {%- if section.settings.location != blank -%}
+              <li>{% render 'icon', icon: 'pin' %}<div><strong>Home base</strong><span>{{ section.settings.location | escape }}</span></div></li>
+            {%- endif -%}
+          </ul>
+        </div>
+        {%- if section.settings.note != blank -%}
+          <div class="card card--rose contact__note">
+            <p class="script-accent script-accent--small">a little note</p>
+            <div class="rte">{{ section.settings.note }}</div>
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "script", "label": "Script accent", "default": "well, howdy!" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Come sit a spell" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Questions about your mug, an order, or just want to share how it brightened your morning? We read every note and usually write back within a day.</p>" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Your note is on its way. We'll be in touch real soon." },
+    { "type": "header", "content": "Contact details" },
+    { "type": "text", "id": "aside_heading", "label": "Heading", "default": "Other ways to reach us" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@partonmugs.com" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "Mon – Fri, 9am – 5pm CT" },
+    { "type": "text", "id": "location", "label": "Location", "default": "Somewhere in the Smoky Mountains" },
+    { "type": "richtext", "id": "note", "label": "Side note", "default": "<p>Ordering for a bridal shower, book club or birthday bunch? Ask us about bulk gifting.</p>" }
+  ]
+}
+{% endschema %}

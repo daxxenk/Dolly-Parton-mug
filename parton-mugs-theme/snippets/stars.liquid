@@ -1,0 +1,7 @@
+{%- comment -%} Accepts: rating (number 0-5) {%- endcomment -%}
+{%- assign r = rating | default: 5 | plus: 0 -%}
+<span class="stars" aria-label="{{ r }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    <svg viewBox="0 0 20 20" aria-hidden="true" class="star{% if i > r %} star--empty{% endif %}"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8L6 11.8l-4.3-4 5.8-.7z"/></svg>
+  {%- endfor -%}
+</span>

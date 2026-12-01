@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="page-width page-width--narrow">
+    <div class="card card--stitched empty-state">
+      {% render 'icon-butterfly', class: 'empty-state__icon' %}
+      <p class="script-accent">well, bless your heart</p>
+      <h1 class="page-title">This page wandered off</h1>
+      <p>Let's get you back to the good stuff.</p>
+      <a href="{{ routes.root_url }}" class="btn">Back home</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

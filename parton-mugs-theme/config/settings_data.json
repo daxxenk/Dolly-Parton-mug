@@ -1,0 +1,20 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 170,
+      "color_background": "#F7EFE1",
+      "color_paper": "#FFFAF1",
+      "color_text": "#4F3A2F",
+      "color_heading": "#5B3B2E",
+      "color_accent": "#8E5646",
+      "color_gold": "#BF9449",
+      "color_rose": "#E6BFB6",
+      "color_sage": "#A9B39A",
+      "color_button": "#8E5646",
+      "color_button_text": "#FFF8EC",
+      "page_width": 1200,
+      "gingham_background": true
+    }
+  }
+}

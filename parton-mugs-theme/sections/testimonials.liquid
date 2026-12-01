@@ -1,0 +1,41 @@
+<section class="section testimonials" id="Reviews-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-head">
+      {%- if section.settings.script != blank -%}<p class="script-accent">{{ section.settings.script | escape }}</p>{%- endif -%}
+      <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="testimonials__grid">
+      {%- for block in section.blocks -%}
+        <figure class="card testimonial" {{ block.shopify_attributes }}>
+          {% render 'stars', rating: block.settings.stars %}
+          <blockquote class="testimonial__quote">“{{ block.settings.quote | escape }}”</blockquote>
+          <figcaption class="testimonial__author">— {{ block.settings.author | escape }}{% if block.settings.location != blank %}, <span>{{ block.settings.location | escape }}</span>{% endif %}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "text", "id": "script", "label": "Script accent", "default": "kind words" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From our front porch to yours" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Add a customer review here." },
+        { "type": "text", "id": "author", "label": "Name", "default": "Happy customer" },
+        { "type": "text", "id": "location", "label": "Location" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Reviews" } ]
+}
+{% endschema %}

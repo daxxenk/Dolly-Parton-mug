@@ -1,0 +1,69 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+-%}
+<header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}" data-header>
+  <div class="page-width site-header__inner">
+    <button type="button" class="site-header__menu-toggle" aria-controls="MobileNav" aria-expanded="false" data-menu-toggle>
+      <span class="visually-hidden">Menu</span>
+      {% render 'icon', icon: 'menu', class: 'icon--menu' %}
+      {% render 'icon', icon: 'close', class: 'icon--close' %}
+    </button>
+
+    <nav class="site-nav site-nav--left" aria-label="Main">
+      <ul class="site-nav__list">
+        {%- if menu.links.size > 0 -%}
+          {%- for link in menu.links -%}
+            <li><a href="{{ link.url }}" class="site-nav__link{% if link.active %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}" class="site-nav__link{% if request.page_type == 'index' or request.page_type == 'product' %} is-active{% endif %}">Shop the Mug</a></li>
+          <li><a href="/pages/contact" class="site-nav__link{% if template.suffix == 'contact' %} is-active{% endif %}">Contact</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="site-header__logo" style="--logo-width: {{ settings.logo_width }}px;">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'site-header__logo-img', widths: '200, 300, 400, 600', sizes: '(min-width: 750px) 300px, 160px' }}
+      {%- else -%}
+        <img src="{{ 'parton-mugs-logo.png' | asset_url }}" alt="{{ shop.name }}" class="site-header__logo-img" width="900" height="488">
+      {%- endif -%}
+    </a>
+
+    <div class="site-header__actions">
+      {%- if section.settings.show_contact_link -%}
+        <a href="/pages/contact" class="site-header__contact">Say howdy</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="site-header__cart" aria-label="Cart, {{ cart.item_count }} items">
+        {% render 'icon', icon: 'cart' %}
+        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="MobileNav" aria-label="Mobile" hidden>
+    <ul>
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{{ routes.root_url }}">Shop the Mug</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      {%- endif -%}
+      <li><a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a></li>
+    </ul>
+  </nav>
+  <div class="stitch-line" aria-hidden="true"></div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Leave the menu empty to show “Shop the Mug” and “Contact” automatically." },
+    { "type": "checkbox", "id": "sticky", "label": "Stick to top while scrolling", "default": true },
+    { "type": "checkbox", "id": "show_contact_link", "label": "Show “Say howdy” contact link", "default": true }
+  ]
+}
+{% endschema %}

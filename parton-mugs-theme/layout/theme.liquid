@@ -1,0 +1,95 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --c-bg: {{ settings.color_background }};
+        --c-paper: {{ settings.color_paper }};
+        --c-text: {{ settings.color_text }};
+        --c-heading: {{ settings.color_heading }};
+        --c-accent: {{ settings.color_accent }};
+        --c-accent-rgb: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+        --c-gold: {{ settings.color_gold }};
+        --c-rose: {{ settings.color_rose }};
+        --c-rose-rgb: {{ settings.color_rose.red }}, {{ settings.color_rose.green }}, {{ settings.color_rose.blue }};
+        --c-sage: {{ settings.color_sage }};
+        --c-button: {{ settings.color_button }};
+        --c-button-text: {{ settings.color_button_text }};
+        --page-width: {{ settings.page_width }}px;
+      }
+    </style>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  </head>
+
+  <body class="template-{{ template.name }}{% if settings.gingham_background %} has-gingham{% endif %}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    <div class="cart-toast" id="CartToast" role="status" aria-live="polite" hidden>
+      <div class="cart-toast__inner">
+        {% render 'icon-butterfly', class: 'cart-toast__icon' %}
+        <div class="cart-toast__body">
+          <p class="cart-toast__title">Added to your cart!</p>
+          <p class="cart-toast__text" id="CartToastText"></p>
+        </div>
+        <button type="button" class="cart-toast__close" aria-label="Close" data-toast-close>&times;</button>
+      </div>
+      <div class="cart-toast__actions">
+        <a href="{{ routes.cart_url }}" class="btn btn--outline btn--small">View cart</a>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="btn btn--small">Checkout</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      window.theme = {
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }}
+        },
+        moneyFormat: {{ shop.money_format | json }}
+      };
+    </script>
+  </body>
+</html>

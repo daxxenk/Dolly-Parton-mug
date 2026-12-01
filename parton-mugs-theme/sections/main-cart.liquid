@@ -1,0 +1,68 @@
+<section class="section cart">
+  <div class="page-width page-width--narrow">
+    <div class="section-head section-head--page">
+      <p class="script-accent">your basket</p>
+      <h1 class="page-title">Cart</h1>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="card card--stitched cart__form" id="CartForm">
+        <ul class="cart__items" role="list">
+          {%- for item in cart.items -%}
+            <li class="cart-item">
+              <a href="{{ item.url }}" class="cart-item__media">
+                {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.title }}{%- endif -%}
+              </a>
+              <div class="cart-item__info">
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="cart-item__variant">{{ item.variant.title | escape }}</p>{%- endunless -%}
+                {%- for property in item.properties -%}
+                  {%- unless property.last == blank or property.first contains '_' -%}<p class="cart-item__variant">{{ property.first }}: {{ property.last }}</p>{%- endunless -%}
+                {%- endfor -%}
+                <p class="cart-item__price">{{ item.final_price | money }}</p>
+              </div>
+              <div class="cart-item__qty">
+                <label for="Updates-{{ forloop.index }}" class="visually-hidden">Quantity</label>
+                <input id="Updates-{{ forloop.index }}" class="qty__input qty__input--solo" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                <a href="{{ item.url_to_remove }}" class="cart-item__remove">Remove</a>
+              </div>
+              <p class="cart-item__total">{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="cart__footer">
+          <div class="field cart__note">
+            <label for="CartNote">Gift note (optional)</label>
+            <textarea id="CartNote" name="note" rows="3" placeholder="Happy birthday, darlin'!">{{ cart.note }}</textarea>
+          </div>
+          <div class="cart__summary">
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <p class="cart__discount">{{ discount.title | escape }} (−{{ discount.total_allocated_amount | money }})</p>
+              {%- endfor -%}
+            {%- endif -%}
+            <p class="cart__subtotal"><span>Subtotal</span> <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+            <p class="cart__small">Taxes and shipping calculated at checkout.</p>
+            <div class="cart__buttons">
+              <button type="submit" name="update" class="btn btn--outline">Update</button>
+              <button type="submit" name="checkout" class="btn">Check out</button>
+            </div>
+            {%- if additional_checkout_buttons -%}
+              <div class="cart__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="card card--stitched empty-state">
+        {% render 'icon-butterfly', class: 'empty-state__icon' %}
+        <p>Your cart's as empty as a coffee pot at noon.</p>
+        <a href="{{ routes.root_url }}" class="btn">Shop the mug</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

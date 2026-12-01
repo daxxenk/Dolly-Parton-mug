@@ -1,0 +1,77 @@
+<footer class="site-footer">
+  <div class="scallop scallop--top" aria-hidden="true"></div>
+  <div class="page-width site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__script">{{ section.settings.script_text | escape }}</p>
+      {% render 'icon-butterfly', class: 'site-footer__butterfly' %}
+      {%- if section.settings.blurb != blank -%}
+        <div class="site-footer__blurb rte">{{ section.settings.blurb }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Wander on over</h2>
+      <ul class="site-footer__links">
+        {%- assign footer_menu = linklists[section.settings.menu] -%}
+        {%- if footer_menu.links.size > 0 -%}
+          {%- for link in footer_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}">Shop the Mug</a></li>
+          <li><a href="/pages/contact">Contact us</a></li>
+          <li><a href="{{ routes.cart_url }}">Your cart</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Join the porch list</h2>
+      <p class="site-footer__small">{{ section.settings.newsletter_text | escape }}</p>
+      {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-note form-note--success">Thank you, sugar! You're on the list.</p>
+        {%- else -%}
+          <div class="newsletter__row">
+            <label for="FooterEmail" class="visually-hidden">Email</label>
+            <input id="FooterEmail" type="email" name="contact[email]" placeholder="your@email.com" autocomplete="email" required>
+            <button type="submit" class="btn btn--small">Sign up</button>
+          </div>
+          {%- if form.errors -%}<p class="form-note form-note--error">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+
+      <ul class="social">
+        {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', icon: 'instagram' %}</a></li>{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', icon: 'tiktok' %}</a></li>{%- endif -%}
+        {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', icon: 'facebook' %}</a></li>{%- endif -%}
+        {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', icon: 'pinterest' %}</a></li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-width site-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }} · Made with love &amp; a little rhinestone sparkle</p>
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="payment-icons">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "script_text", "label": "Script tagline", "default": "Pour a little sunshine" },
+    { "type": "richtext", "id": "blurb", "label": "Short blurb", "default": "<p>Cozy, collectible mugs for the kind of mornings that start with a song and a second cup.</p>" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "New mugs, restocks and the occasional sweet-as-tea discount." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ]
+}
+{% endschema %}

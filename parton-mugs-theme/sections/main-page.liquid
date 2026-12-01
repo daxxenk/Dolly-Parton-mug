@@ -1,0 +1,11 @@
+<section class="section">
+  <div class="page-width page-width--narrow">
+    <div class="section-head section-head--page">
+      <h1 class="page-title">{{ page.title | escape }}</h1>
+    </div>
+    <div class="card card--stitched rte">{{ page.content }}</div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Page content", "settings": [] }
+{% endschema %}

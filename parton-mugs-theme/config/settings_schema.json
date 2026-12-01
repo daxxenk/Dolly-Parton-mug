@@ -1,0 +1,49 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Parton Mugs – Porch Light",
+    "theme_version": "1.0.0",
+    "theme_author": "Parton Mugs",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the built-in Parton Mugs logo." },
+      { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 170 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32px .png recommended" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background (cream)", "default": "#F7EFE1" },
+      { "type": "color", "id": "color_paper", "label": "Cards & panels (light cream)", "default": "#FFFAF1" },
+      { "type": "color", "id": "color_text", "label": "Body text", "default": "#4F3A2F" },
+      { "type": "color", "id": "color_heading", "label": "Headings", "default": "#5B3B2E" },
+      { "type": "color", "id": "color_accent", "label": "Accent (logo brown)", "default": "#8E5646" },
+      { "type": "color", "id": "color_gold", "label": "Butterfly gold", "default": "#BF9449" },
+      { "type": "color", "id": "color_rose", "label": "Dusty rose", "default": "#E6BFB6" },
+      { "type": "color", "id": "color_sage", "label": "Sage", "default": "#A9B39A" },
+      { "type": "color", "id": "color_button", "label": "Button background", "default": "#8E5646" },
+      { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#FFF8EC" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+      { "type": "checkbox", "id": "gingham_background", "label": "Show soft gingham texture behind the page", "default": true }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" }
+    ]
+  }
+]

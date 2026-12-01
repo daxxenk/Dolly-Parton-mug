@@ -1,0 +1,31 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your gift card from {{ shop.name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora&family=Yellowtail&display=swap" rel="stylesheet">
+    <style>:root{--c-bg:{{ settings.color_background }};--c-paper:{{ settings.color_paper }};--c-text:{{ settings.color_text }};--c-heading:{{ settings.color_heading }};--c-accent:{{ settings.color_accent }};--c-accent-rgb:{{ settings.color_accent.red }},{{ settings.color_accent.green }},{{ settings.color_accent.blue }};--c-gold:{{ settings.color_gold }};--c-rose:{{ settings.color_rose }};--c-rose-rgb:{{ settings.color_rose.red }},{{ settings.color_rose.green }},{{ settings.color_rose.blue }};--c-sage:{{ settings.color_sage }};--c-button:{{ settings.color_button }};--c-button-text:{{ settings.color_button_text }};--page-width:{{ settings.page_width }}px;}</style>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="has-gingham">
+    <main class="section">
+      <div class="page-width page-width--narrow">
+        <div class="card card--stitched empty-state">
+          <img src="{{ 'parton-mugs-logo.png' | asset_url }}" alt="{{ shop.name }}" class="password__logo" width="900" height="488">
+          <p class="script-accent">a little something sweet</p>
+          <h1 class="page-title">{{ gift_card.initial_value | money }} gift card</h1>
+          {%- if gift_card.enabled == false or gift_card.expired -%}<p>This gift card is no longer active.</p>{%- endif -%}
+          <p>Your code:</p>
+          <p class="gift-code">{{ gift_card.code | format_code }}</p>
+          {%- if gift_card.balance != gift_card.initial_value -%}<p>Remaining balance: {{ gift_card.balance | money }}</p>{%- endif -%}
+          {%- if gift_card.expires_on -%}<p>Expires {{ gift_card.expires_on | date: '%B %e, %Y' }}</p>{%- endif -%}
+          <a href="{{ shop.url }}" class="btn">Start shopping</a>
+          {%- if gift_card.pass_url -%}<p><a href="{{ gift_card.pass_url }}">Add to Apple Wallet</a></p>{%- endif -%}
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

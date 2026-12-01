@@ -1,0 +1,21 @@
+{%- paginate collection.products by 12 -%}
+<section class="section">
+  <div class="page-width">
+    <div class="section-head section-head--page">
+      <h1 class="page-title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+    </div>
+    <ul class="product-grid" role="list">
+      {%- for item in collection.products -%}
+        <li>{% render 'product-card', product: item %}</li>
+      {%- else -%}
+        <li class="empty-state">No products here yet.</li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}<div class="pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

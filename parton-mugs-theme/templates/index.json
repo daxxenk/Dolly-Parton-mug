@@ -1,0 +1,238 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "The Book Stack Mug"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "stars": 5,
+            "text": "Loved by fans across all 50 states"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "note": "Ships gift-wrapped in 1–3 business days"
+          }
+        },
+        "features": {
+          "type": "features",
+          "settings": {}
+        },
+        "details": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Details",
+            "open": true,
+            "content": "<ul><li>Hand-painted ceramic book-stack design</li><li>Gold-tone lettering &amp; butterfly accents</li><li>Rhinestone-studded rim and handle</li><li>Generous size for coffee, tea or cocoa</li></ul>"
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Care",
+            "content": "<p>Hand wash with warm soapy water to keep the gold and rhinestones shining. Not microwave safe because of the metallic trim.</p>"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Every mug is packed snug and ships in 1–3 business days. If anything arrives broken, send us a photo and we'll make it right.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "rating",
+        "price",
+        "description",
+        "buy",
+        "features",
+        "details",
+        "care",
+        "shipping"
+      ],
+      "settings": {
+        "gallery_badge": "Collector's Edition"
+      }
+    },
+    "spines": {
+      "type": "book-spines",
+      "blocks": {
+        "s1": {
+          "type": "spine",
+          "settings": {
+            "title": "Hello, I'm Dolly",
+            "note": "the cozy top shelf",
+            "color": "#F2C6C9",
+            "style": "block",
+            "tilt": 0
+          }
+        },
+        "s2": {
+          "type": "spine",
+          "settings": {
+            "title": "Jolene",
+            "note": "butter-yellow & gold",
+            "color": "#F6E7B0",
+            "style": "serif",
+            "tilt": -2
+          }
+        },
+        "s3": {
+          "type": "spine",
+          "settings": {
+            "title": "9 to 5",
+            "note": "for the morning rush",
+            "color": "#FBF8F1",
+            "style": "serif",
+            "tilt": 1
+          }
+        },
+        "s4": {
+          "type": "spine",
+          "settings": {
+            "title": "Coat of Many Colors",
+            "note": "stitched with love",
+            "color": "#CFE8E2",
+            "style": "rainbow",
+            "tilt": -1
+          }
+        },
+        "s5": {
+          "type": "spine",
+          "settings": {
+            "title": "I Will Always Love You",
+            "note": "the sturdy foundation",
+            "color": "#EFA9A0",
+            "style": "serif",
+            "tilt": 0
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {}
+    },
+    "cozy": {
+      "type": "cozy-banner",
+      "settings": {
+        "button_label": "Bring one home",
+        "button_link": ""
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "It's even prettier in person — the rhinestones catch the morning light on my windowsill.",
+            "author": "Sample review",
+            "location": "edit in theme editor"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Bought one for my mama and one for me. We video-call every morning with our matching mugs.",
+            "author": "Sample review",
+            "location": "edit in theme editor"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Arrived wrapped like a present. Easily the cutest thing in my kitchen.",
+            "author": "Sample review",
+            "location": "edit in theme editor"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is it dishwasher or microwave safe?",
+            "answer": "<p>To keep the gold lettering and rhinestones sparkling, please hand wash. The metallic trim means it's not microwave safe.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How big is it?",
+            "answer": "<p>It's a generous, hold-with-both-hands size — plenty of room for a full cup of coffee or tea.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Does it come gift-ready?",
+            "answer": "<p>Yes! Every mug ships in a protective gift box. Add a gift note in your cart and we'll tuck it inside.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if it arrives damaged?",
+            "answer": "<p>Snap a photo and reach out through our contact page within 14 days — we'll send a replacement, no fuss.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "spines",
+    "cozy",
+    "reviews",
+    "faq"
+  ]
+}

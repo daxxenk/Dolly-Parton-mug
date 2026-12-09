@@ -23,10 +23,12 @@
     "character-20-crop.jpg": "67669fc8-be08-4530-b569-c32e0641a883",
     "character-22.jpg": "6100dfce-47d2-4ba6-9747-3e0eb28f3f9b",
     "character-23.jpg": "59118e09-5958-4877-8aba-eb53c60e890d",
-    "character-24.jpg": "9d56a8ff-66c5-4955-9b87-b409041acdc9"
+    "character-24.jpg": "9d56a8ff-66c5-4955-9b87-b409041acdc9",
+    "character-25.jpg": "0a863e37-7f0c-4d36-9e98-177c11e741b0"
   },
   "rooms": {
-    "room-01.jpg": "42454e00-8085-4d86-82da-f210116fb7cd"
+    "room-01.jpg": "42454e00-8085-4d86-82da-f210116fb7cd",
+    "room-25.jpg": "84188ef4-187e-4892-b639-440c8661363a"
   },
   "mug-match-burn": {
     "hook_ref": "235d481a-a876-4901-9aec-d364cc7d864c",

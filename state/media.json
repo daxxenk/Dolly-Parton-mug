@@ -1,1 +1,6 @@
-{}
+{
+  "mug_front": "590b62e1-068b-499f-9155-95c0929889a6",
+  "mug_spines": "590b62e1-068b-499f-9155-95c0929889a6",
+  "mug_side": "81ed866d-048a-4381-bb60-7168623c17bb",
+  "refs": {"output/ref1/reference.mp4": "4464a7d3-a19d-4ba8-9322-d29b572caf2d"}
+}
